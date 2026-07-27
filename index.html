@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lingkaran — Matematika Kelas 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+
+<style>
+/* ──────────────────────────────────────────
+   CSS VARIABLES — DARK (default) & LIGHT
+   ────────────────────────────────────────── */
+:root {
+  --transition: 0.4s cubic-bezier(.4,0,.2,1);
+}
+
+[data-theme="dark"] {
+  --bg:          #181410;
+  --bg2:         #211c17;
+  --surface:     #2b2319;
+  --card:        #332b20;
+  --card2:       #3d3226;
+  --border:      #4a3e30;
+  --text:        #ede0cc;
+  --text-muted:  #9e8c78;
+  --text-faint:  #5e5040;
+  --sage:        #7fa876;
+  --sage-dim:    #4e6b48;
+  --amber:       #c9976a;
+  --amber-dim:   #7a5c3a;
+  --red:         #c97a6a;
+  --cream:       #d4c4a8;
+  --highlight:   rgba(127,168,118,.13);
+  --shadow:      0 4px 32px rgba(0,0,0,.5);
+  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] {
+  --bg:          #f7f2e9;
+  --bg2:         #f0e9dc;
+  --surface:     #e8dfd0;
+  --card:        #fdf8f1;
+  --card2:       #f5ede0;
+  --border:      #d4c4a8;
+  --text:        #2e220f;
+  --text-muted:  #7a6650;
+  --text-faint:  #b8a690;
+  --sage:        #5d8a55;
+  --sage-dim:    #c8ddc5;
+  --amber:       #a06a3a;
+  --amber-dim:   #e8d0b8;
+  --red:         #a06060;
+  --cream:       #4a3520;
+  --highlight:   rgba(93,138,85,.1);
+  --shadow:      0 4px 24px rgba(100,70,30,.12);
+  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* ──────────────────────────────────────────
+   RESET & BASE
+   ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  transition: background var(--transition), color var(--transition);
+  overflow-x: hidden;
+  background-image: var(--noise);
+}
+
+::selection { background: var(--sage-dim); color: var(--text); }
+
+/* ──────────────────────────────────────────
+   SCROLLBAR
+   ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sage-dim); }
+
+/* ──────────────────────────────────────────
+   NAVBAR
+   ────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--sage);
+  text-decoration: none;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.2rem;
+  list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 400;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text); background: var(--highlight); }
+
+/* theme toggle */
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+.theme-toggle:hover { background: var(--card); color: var(--text); border-color: var(--sage-dim); }
+
+/* hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--text-muted);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* mobile menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 60px; left: 0; right: 0;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.5rem;
+  z-index: 998;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.mobile-menu a:hover { color: var(--text); background: var(--highlight); }
+
+/* ──────────────────────────────────────────
+   MAIN LAYOUT
+   ────────────────────────────────────────── */
+main { padding-top: 60px; }
+
+section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.section-full {
+  max-width: 100%;
+  padding: 5rem 1.5rem;
+}
+
+/* ──────────────────────────────────────────
+   HERO
+   ────────────────────────────────────────── */
+#hero {
+  min-height: calc(100vh - 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 1.5rem;
+}
+
+.hero-bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero-bg-circle.c1 {
+  width: 500px; height: 500px;
+  border: 1px solid var(--border);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotateSlow 40s linear infinite;
+}
+.hero-bg-circle.c2 {
+  width: 350px; height: 350px;
+  border: 1px solid var(--border);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotateSlow 30s linear infinite reverse;
+  opacity: .6;
+}
+.hero-bg-circle.c3 {
+  width: 200px; height: 200px;
+  border: 1px solid var(--sage-dim);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: rotateSlow 20s linear infinite;
+  opacity: .4;
+}
+.hero-dot {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--sage);
+  border-radius: 50%;
+  top: 50%; left: calc(50% + 250px);
+  transform: translate(-50%, -50%);
+  animation: rotateSlow 40s linear infinite;
+  transform-origin: -250px 0;
+  box-shadow: 0 0 12px var(--sage);
+}
+
+@keyframes rotateSlow { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+.hero-content { position: relative; z-index: 1; }
+
+.hero-tag {
+  display: inline-block;
+  background: var(--highlight);
+  border: 1px solid var(--sage-dim);
+  color: var(--sage);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+}
+.hero-title em { font-style: italic; color: var(--amber); }
+
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--sage);
+  color: var(--bg);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.25s;
+  box-shadow: 0 4px 20px rgba(127,168,118,.25);
+}
+.hero-cta:hover {
+  background: var(--amber);
+  box-shadow: 0 4px 24px rgba(201,151,106,.3);
+  transform: translateY(-2px);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-faint);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--border), transparent);
+  animation: scrollDown 1.8s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0%,100% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+}
+
+/* ──────────────────────────────────────────
+   SECTION HEADERS
+   ────────────────────────────────────────── */
+.section-header {
+  margin-bottom: 3rem;
+}
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 0.75rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+.section-title em { font-style: italic; color: var(--amber); }
+.section-desc {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 580px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+/* ──────────────────────────────────────────
+   DIVIDER
+   ────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ──────────────────────────────────────────
+   CARDS
+   ────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  transition: background var(--transition), border-color var(--transition), box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow); border-color: var(--sage-dim); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+/* ──────────────────────────────────────────
+   FORMULA BOX
+   ────────────────────────────────────────── */
+.formula-box {
+  background: var(--surface);
+  border-left: 3px solid var(--sage);
+  border-radius: 0 12px 12px 0;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.88rem;
+  overflow-x: auto;
+}
+.formula-box.amber { border-left-color: var(--amber); }
+.formula-box .katex-display { margin: 0.5rem 0; }
+
+/* ──────────────────────────────────────────
+   INFO CALLOUT
+   ────────────────────────────────────────── */
+.callout {
+  background: var(--highlight);
+  border: 1px solid var(--sage-dim);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  display: flex;
+  gap: 1rem;
+}
+.callout-icon { font-size: 1.2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+.callout-body { font-size: 0.9rem; color: var(--text); line-height: 1.65; }
+.callout-body strong { color: var(--sage); font-weight: 500; }
+.callout.amber { background: rgba(201,151,106,.08); border-color: var(--amber-dim); }
+.callout.amber .callout-body strong { color: var(--amber); }
+
+/* ──────────────────────────────────────────
+   FUN FACTS GRID
+   ────────────────────────────────────────── */
+.fun-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.fun-fact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.4rem;
+  transition: all 0.2s;
+}
+.fun-fact-card:hover {
+  border-color: var(--sage-dim);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+.fun-fact-icon { font-size: 1.6rem; margin-bottom: 0.75rem; display: block; }
+.fun-fact-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.fun-fact-text { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ──────────────────────────────────────────
+   INTERACTIVE CIRCLE CALCULATOR
+   ────────────────────────────────────────── */
+.calc-widget {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem;
+  margin: 2rem 0;
+}
+.calc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text);
+}
+.calc-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+@media(max-width:500px){ .calc-inputs { grid-template-columns: 1fr; } }
+.calc-field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.calc-field input, .calc-field select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.65rem 0.9rem;
+  border-radius: 10px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.calc-field input:focus, .calc-field select:focus { border-color: var(--sage); }
+.calc-btn {
+  background: var(--sage);
+  color: var(--bg);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+.calc-btn:hover { background: var(--amber); transform: translateY(-1px); }
+.calc-result {
+  margin-top: 1.25rem;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+@media(max-width:500px){ .calc-result { grid-template-columns: 1fr; } }
+.result-item {}
+.result-label { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 0.25rem; }
+.result-value { font-family: 'DM Mono', monospace; font-size: 1.1rem; color: var(--sage); font-weight: 400; }
+
+/* ──────────────────────────────────────────
+   SVG CIRCLE VISUALIZER
+   ────────────────────────────────────────── */
+.circle-vis {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0 1rem;
+}
+.circle-vis svg { max-width: 100%; overflow: visible; }
+
+/* ──────────────────────────────────────────
+   SOAL LATIHAN
+   ────────────────────────────────────────── */
+.soal-box {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.soal-box h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--amber);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.soal-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.soal-list li {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.soal-num {
+  width: 22px; height: 22px;
+  background: var(--amber-dim);
+  color: var(--amber);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ──────────────────────────────────────────
+   CONTENT PROSE
+   ────────────────────────────────────────── */
+.prose h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 2rem 0 0.75rem;
+  letter-spacing: -0.01em;
+}
+.prose h3:first-child { margin-top: 0; }
+.prose p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.85rem; line-height: 1.75; font-weight: 300; }
+.prose strong { color: var(--text); font-weight: 500; }
+.prose em { font-style: italic; }
+
+/* ──────────────────────────────────────────
+   TABLE
+   ────────────────────────────────────────── */
+.math-table-wrap { overflow-x: auto; margin: 1.25rem 0; border-radius: 12px; border: 1px solid var(--border); }
+.math-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.math-table th {
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.math-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+  line-height: 1.6;
+}
+.math-table tr:last-child td { border-bottom: none; }
+.math-table tr:hover td { background: var(--highlight); }
+.tag {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.tag.sage { background: var(--highlight); color: var(--sage); border: 1px solid var(--sage-dim); }
+.tag.amber { background: rgba(201,151,106,.1); color: var(--amber); border: 1px solid var(--amber-dim); }
+
+/* ──────────────────────────────────────────
+   STEPS
+   ────────────────────────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 1rem; margin: 1.25rem 0; }
+.step {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.step-num {
+  width: 28px; height: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+  font-family: 'DM Mono', monospace;
+  color: var(--sage);
+  flex-shrink: 0;
+}
+.step-body { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; padding-top: 3px; }
+.step-body strong { color: var(--text); font-weight: 500; }
+
+/* ──────────────────────────────────────────
+   GARIS SINGGUNG ILLUSTRATION
+   ────────────────────────────────────────── */
+.gs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+@media(max-width:580px){ .gs-grid { grid-template-columns: 1fr; } }
+.gs-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.gs-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 1rem 0 0.5rem;
+}
+.gs-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+/* ──────────────────────────────────────────
+   ABOUT SECTION
+   ────────────────────────────────────────── */
+.about-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media(max-width:600px){ .about-card { grid-template-columns: 1fr; text-align: center; } }
+.about-avatar {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.about-avatar::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--sage-dim), transparent 60%);
+  opacity: 0.4;
+}
+.about-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+.about-role {
+  font-size: 0.82rem;
+  color: var(--sage);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.about-bio { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; font-weight: 300; }
+.about-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.about-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+@media(max-width:600px){ .about-chips { justify-content: center; } }
+
+/* ──────────────────────────────────────────
+   FOOTER
+   ────────────────────────────────────────── */
+footer {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+footer p {
+  font-size: 0.8rem;
+  color: var(--text-faint);
+  line-height: 1.8;
+}
+footer strong { color: var(--text-muted); font-weight: 500; }
+footer a { color: var(--sage); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ──────────────────────────────────────────
+   NAV ACTIVE INDICATOR
+   ────────────────────────────────────────── */
+.nav-links a.active { color: var(--text); background: var(--highlight); }
+
+/* ──────────────────────────────────────────
+   FADE-IN ANIMATIONS
+   ────────────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ──────────────────────────────────────────
+   KATEX THEME OVERRIDE
+   ────────────────────────────────────────── */
+[data-theme="dark"] .katex { color: var(--text); }
+[data-theme="light"] .katex { color: var(--text); }
+
+/* ──────────────────────────────────────────
+   RESPONSIVE
+   ────────────────────────────────────────── */
+@media(max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+@media(min-width: 769px) {
+  .mobile-menu { display: none !important; }
+}
+
+/* ──────────────────────────────────────────
+   POSISI TITIK VISUAL
+   ────────────────────────────────────────── */
+.posisi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media(max-width:600px){ .posisi-grid { grid-template-columns: 1fr; } }
+.posisi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.25rem;
+  text-align: center;
+  transition: all 0.2s;
+}
+.posisi-card:hover { border-color: var(--sage-dim); transform: translateY(-2px); box-shadow: var(--shadow); }
+.posisi-card svg { margin-bottom: 0.75rem; }
+.posisi-card h4 { font-family: 'Playfair Display',serif; font-size: 0.9rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; }
+.posisi-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; }
+
+/* ──────────────────────────────────────────
+   SECTION SEPARATORS / BIG NUMBERS
+   ────────────────────────────────────────── */
+.lkpd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.75rem;
+}
+.lkpd-badge span { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">○ Lingkaran</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#pengertian">Pengertian</a></li>
+      <li><a href="#keliling-luas">Keliling & Luas</a></li>
+      <li><a href="#garis-singgung">Garis Singgung</a></li>
+      <li><a href="#persamaan">Persamaan</a></li>
+      <li><a href="#posisi">Posisi Titik</a></li>
+      <li><a href="#garis-singgung-ling">GS Lingkaran</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" title="Toggle tema">🌙</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#pengertian">Pengertian</a>
+  <a href="#keliling-luas">Keliling & Luas</a>
+  <a href="#garis-singgung">Garis Singgung Persekutuan</a>
+  <a href="#persamaan">Persamaan Lingkaran</a>
+  <a href="#posisi">Posisi Titik & Garis</a>
+  <a href="#garis-singgung-ling">Garis Singgung Lingkaran</a>
+  <a href="#about">About</a>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section id="hero" class="section-full" style="max-width:100%;text-align:center;min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:4rem 1.5rem;">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-circle c3"></div>
+  <div class="hero-dot"></div>
+  <div class="hero-content">
+    <div class="hero-tag">☕ Matematika Kelas 11 · Semester 2</div>
+    <h1 class="hero-title">Mari Belajar<br><em>Lingkaran</em></h1>
+    <p class="hero-subtitle">Santai, pelan-pelan, dan tanpa tekanan — seperti ngopi sambil dengerin lo-fi. Semua materi dikemas rapi dan interaktif.</p>
+    <a href="#pengertian" class="hero-cta">Mulai Belajar →</a>
+  </div>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ PENGERTIAN ═══════════════════════════ -->
+<section id="pengertian">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">📖 Dasar</div>
+    <h2 class="section-title">Pengertian <em>Lingkaran</em></h2>
+    <p class="section-desc">Lingkaran adalah himpunan titik-titik pada bidang datar yang berjarak sama dari satu titik tetap yang disebut pusat.</p>
+  </div>
+
+  <div class="prose fade-in">
+    <p>Secara formal, lingkaran didefinisikan sebagai <strong>tempat kedudukan titik-titik</strong> yang berjarak sama (= jari-jari, $r$) dari titik pusat. Jarak tersebut dinamakan <strong>jari-jari (radius)</strong> dan dilambangkan dengan $r$.</p>
+  </div>
+
+  <div class="callout fade-in">
+    <div class="callout-icon">📐</div>
+    <div class="callout-body">
+      <strong>Unsur-unsur lingkaran:</strong> Titik Pusat, Jari-jari ($r$), Diameter ($d = 2r$), Busur, Tali busur, Juring (sektor), Tembereng, Apotema, dan Sudut pusat.
+    </div>
+  </div>
+
+  <!-- Circle Visualizer -->
+  <div class="circle-vis fade-in">
+    <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="150" cy="150" r="110" stroke="var(--border)" stroke-width="1.5"/>
+      <circle cx="150" cy="150" r="110" stroke="var(--sage)" stroke-width="1.5" stroke-dasharray="4 8" opacity="0.5"/>
+      <!-- radius -->
+      <line x1="150" y1="150" x2="236" y2="100" stroke="var(--sage)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <!-- diameter -->
+      <line x1="40" y1="150" x2="260" y2="150" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <!-- center dot -->
+      <circle cx="150" cy="150" r="4" fill="var(--sage)"/>
+      <!-- on-circle dot -->
+      <circle cx="236" cy="100" r="4" fill="var(--amber)"/>
+      <circle cx="40" cy="150" r="3" fill="var(--border)"/>
+      <circle cx="260" cy="150" r="3" fill="var(--border)"/>
+      <!-- labels -->
+      <text x="185" y="125" fill="var(--sage)" font-size="12" font-family="DM Mono">r</text>
+      <text x="145" y="200" fill="var(--amber)" font-size="12" font-family="DM Mono">d = 2r</text>
+      <text x="143" y="144" fill="var(--text-muted)" font-size="10" font-family="DM Mono">O</text>
+      <text x="240" y="97" fill="var(--text-muted)" font-size="10" font-family="DM Mono">P(x,y)</text>
+    </svg>
+  </div>
+
+  <!-- Fun Facts -->
+  <div class="section-header fade-in" style="margin-top:2.5rem;margin-bottom:1rem;">
+    <div class="section-eyebrow">✨ Fun Facts</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;color:var(--text);">Fakta Menarik tentang Lingkaran</h3>
+  </div>
+
+  <div class="fun-facts fade-in">
+    <div class="fun-fact-card">
+      <span class="fun-fact-icon">π</span>
+      <div class="fun-fact-title">Pi Itu Tak Berakhir</div>
+      <div class="fun-fact-text">Nilai $\pi \approx 3.14159...$ adalah bilangan irasional — desimalnya tidak pernah berhenti dan tidak pernah berulang!</div>
+    </div>
+    <div class="fun-fact-card">
+      <span class="fun-fact-icon">🌍</span>
+      <div class="fun-fact-title">Bentuk Paling Efisien</div>
+      <div class="fun-fact-text">Dari semua bangun dengan keliling yang sama, lingkaran memiliki <strong>luas terbesar</strong>. Alam pun "tahu" ini — gelembung sabun selalu berbentuk bulat!</div>
+    </div>
+    <div class="fun-fact-card">
+      <span class="fun-fact-icon">🏺</span>
+      <div class="fun-fact-title">Lingkaran di Sepanjang Sejarah</div>
+      <div class="fun-fact-text">Matematikawan Yunani kuno Archimedes (~250 SM) sudah memperkirakan nilai $\pi$ antara $3\frac{10}{71}$ dan $3\frac{1}{7}$!</div>
+    </div>
+    <div class="fun-fact-card">
+      <span class="fun-fact-icon">🔵</span>
+      <div class="fun-fact-title">Tidak Ada Sudut</div>
+      <div class="fun-fact-text">Lingkaran adalah satu-satunya bangun geometri 2D yang <strong>tidak memiliki sisi maupun sudut</strong> — menjadikannya sangat unik di antara bangun datar.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ KELILING & LUAS ═══════════════════════════ -->
+<section id="keliling-luas">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">📏 Pengukuran</div>
+    <h2 class="section-title">Keliling & <em>Luas</em></h2>
+    <p class="section-desc">Dua rumus paling fundamental yang wajib kamu hafal di luar kepala.</p>
+  </div>
+
+  <div class="prose fade-in">
+    <h3>Keliling Lingkaran</h3>
+    <p>Keliling adalah panjang lengkung yang membentuk lingkaran, atau "jarak mengelilingi" lingkaran tersebut.</p>
+  </div>
+
+  <div class="formula-box fade-in">
+    $$K = 2\pi r = \pi d$$
+    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">di mana $r$ = jari-jari, $d$ = diameter, $\pi \approx 3.14$ atau $\frac{22}{7}$</div>
+  </div>
+
+  <div class="prose fade-in">
+    <h3>Luas Lingkaran</h3>
+    <p>Luas adalah besar daerah yang tercakup di dalam lingkaran.</p>
+  </div>
+
+  <div class="formula-box amber fade-in">
+    $$L = \pi r^2 = \frac{1}{4}\pi d^2$$
+  </div>
+
+  <!-- Interactive Calculator -->
+  <div class="calc-widget fade-in">
+    <div class="calc-title">🧮 Kalkulator Lingkaran Interaktif</div>
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Masukkan nilai</label>
+        <input type="number" id="circleInput" placeholder="contoh: 7" min="0" step="any" />
+      </div>
+      <div class="calc-field">
+        <label>Tipe input</label>
+        <select id="circleType">
+          <option value="radius">Jari-jari (r)</option>
+          <option value="diameter">Diameter (d)</option>
+          <option value="keliling">Keliling (K)</option>
+          <option value="luas">Luas (L)</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcCircle()">Hitung ✓</button>
+    <div class="calc-result" id="calcResult" style="display:none;">
+      <div class="result-item">
+        <div class="result-label">Jari-jari (r)</div>
+        <div class="result-value" id="res-r">—</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Diameter (d)</div>
+        <div class="result-value" id="res-d">—</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Keliling (K)</div>
+        <div class="result-value" id="res-k">—</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Luas (L)</div>
+        <div class="result-value" id="res-l">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic SVG -->
+  <div class="circle-vis fade-in" id="circleSVGWrap">
+    <svg id="circleSVG" width="260" height="260" viewBox="0 0 260 260" fill="none">
+      <circle cx="130" cy="130" r="90" stroke="var(--border)" stroke-width="1"/>
+      <circle id="dynCircle" cx="130" cy="130" r="90" stroke="var(--sage)" stroke-width="2"/>
+      <line id="dynRadius" x1="130" y1="130" x2="220" y2="130" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <circle cx="130" cy="130" r="3" fill="var(--sage)"/>
+      <text id="dynLabel" x="168" y="123" fill="var(--amber)" font-size="11" font-family="DM Mono">r</text>
+    </svg>
+  </div>
+
+  <div class="prose fade-in">
+    <h3>Busur, Juring, dan Tembereng</h3>
+    <p>Selain keliling dan luas penuh, kita juga bisa menghitung bagian-bagian lingkaran berdasarkan sudut pusat $\alpha$.</p>
+  </div>
+
+  <div class="math-table-wrap fade-in">
+    <table class="math-table">
+      <thead>
+        <tr>
+          <th>Bagian</th>
+          <th>Rumus (sudut dalam derajat)</th>
+          <th>Rumus (sudut dalam radian)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Panjang Busur</strong></td>
+          <td>$\dfrac{\alpha}{360°} \times 2\pi r$</td>
+          <td>$\alpha r$</td>
+        </tr>
+        <tr>
+          <td><strong>Luas Juring</strong></td>
+          <td>$\dfrac{\alpha}{360°} \times \pi r^2$</td>
+          <td>$\dfrac{1}{2}\alpha r^2$</td>
+        </tr>
+        <tr>
+          <td><strong>Luas Tembereng</strong></td>
+          <td>Luas Juring − Luas Segitiga</td>
+          <td>Luas Juring − Luas Segitiga</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ GARIS SINGGUNG PERSEKUTUAN ═══════════════════════════ -->
+<section id="garis-singgung">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">🔗 Hubungan Dua Lingkaran</div>
+    <h2 class="section-title">Garis Singgung <em>Persekutuan</em></h2>
+    <p class="section-desc">Garis singgung persekutuan adalah garis yang menyinggung dua lingkaran sekaligus.</p>
+  </div>
+
+  <div class="gs-grid fade-in">
+    <!-- Luar -->
+    <div class="gs-card">
+      <svg width="180" height="120" viewBox="0 0 180 120">
+        <circle cx="55" cy="60" r="40" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <circle cx="135" cy="60" r="25" stroke="var(--amber)" stroke-width="1.5" fill="none"/>
+        <!-- GSL lines (approximate) -->
+        <line x1="33" y1="20" x2="122" y2="35" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="33" y1="100" x2="122" y2="85" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+        <!-- centers -->
+        <circle cx="55" cy="60" r="2.5" fill="var(--sage)"/>
+        <circle cx="135" cy="60" r="2.5" fill="var(--amber)"/>
+        <line x1="55" y1="60" x2="135" y2="60" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="80" y="55" fill="var(--text-faint)" font-size="9" font-family="DM Mono">d</text>
+      </svg>
+      <h4>Garis Singgung Persekutuan Luar</h4>
+      <p>Tidak memotong segmen pusat-pusat. Kedua lingkaran berada di sisi yang <strong>sama</strong> terhadap garis.</p>
+      <div class="formula-box" style="margin-top:0.75rem;text-align:left;">
+        $$\ell_{luar} = \sqrt{d^2 - (R-r)^2}$$
+      </div>
+      <p style="font-size:0.76rem;">$d$ = jarak antarpusat, $R$ = jari-jari besar, $r$ = jari-jari kecil</p>
+    </div>
+    <!-- Dalam -->
+    <div class="gs-card">
+      <svg width="180" height="120" viewBox="0 0 180 120">
+        <circle cx="55" cy="60" r="40" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <circle cx="130" cy="60" r="25" stroke="var(--amber)" stroke-width="1.5" fill="none"/>
+        <!-- GSD lines (cross) -->
+        <line x1="24" y1="25" x2="155" y2="85" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="24" y1="95" x2="155" y2="35" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="55" cy="60" r="2.5" fill="var(--sage)"/>
+        <circle cx="130" cy="60" r="2.5" fill="var(--amber)"/>
+        <line x1="55" y1="60" x2="130" y2="60" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3"/>
+        <text x="80" y="55" fill="var(--text-faint)" font-size="9" font-family="DM Mono">d</text>
+      </svg>
+      <h4>Garis Singgung Persekutuan Dalam</h4>
+      <p>Memotong segmen pusat-pusat. Kedua lingkaran berada di sisi yang <strong>berbeda</strong> terhadap garis.</p>
+      <div class="formula-box amber" style="margin-top:0.75rem;text-align:left;">
+        $$\ell_{dalam} = \sqrt{d^2 - (R+r)^2}$$
+      </div>
+      <p style="font-size:0.76rem;">Syarat: $d > R + r$ (dua lingkaran tidak saling berpotongan)</p>
+    </div>
+  </div>
+
+  <div class="callout amber fade-in">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Syarat Keberadaan:</strong><br>
+      • GSP Luar ada jika $d > |R - r|$<br>
+      • GSP Dalam ada jika $d > R + r$ (kedua lingkaran di luar satu sama lain)
+    </div>
+  </div>
+
+  <!-- Kalkulator GSP -->
+  <div class="calc-widget fade-in">
+    <div class="calc-title">🧮 Kalkulator Garis Singgung Persekutuan</div>
+    <div class="calc-inputs" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="calc-field">
+        <label>Jari-jari R (besar)</label>
+        <input type="number" id="gspR" placeholder="misal 10" min="0" step="any" />
+      </div>
+      <div class="calc-field">
+        <label>Jari-jari r (kecil)</label>
+        <input type="number" id="gspr" placeholder="misal 4" min="0" step="any" />
+      </div>
+      <div class="calc-field">
+        <label>Jarak pusat (d)</label>
+        <input type="number" id="gspD" placeholder="misal 13" min="0" step="any" />
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcGSP()">Hitung ✓</button>
+    <div class="calc-result" id="gspResult" style="display:none;">
+      <div class="result-item">
+        <div class="result-label">GSP Luar (ℓ)</div>
+        <div class="result-value" id="gsp-luar">—</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">GSP Dalam (ℓ)</div>
+        <div class="result-value" id="gsp-dalam">—</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ PERSAMAAN LINGKARAN ═══════════════════════════ -->
+<section id="persamaan">
+  <div class="lkpd-badge">LKPD <span>06</span></div>
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">🔢 Analitik</div>
+    <h2 class="section-title">Persamaan <em>Lingkaran</em></h2>
+    <p class="section-desc">Tiga bentuk persamaan lingkaran yang perlu kamu kuasai — dari yang paling sederhana hingga bentuk umum.</p>
+  </div>
+
+  <!-- Pusat O(0,0) -->
+  <div class="prose fade-in">
+    <h3>① Pusat O (0, 0)</h3>
+    <p>Jika lingkaran berpusat di titik asal O(0,0) dengan jari-jari $r$, maka setiap titik P(x, y) pada lingkaran memenuhi teorema Pythagoras:</p>
+  </div>
+
+  <div class="callout fade-in" style="margin:0.75rem 0;">
+    <div class="callout-icon">📐</div>
+    <div class="callout-body">
+      Segitiga siku-siku OPQ: $OQ = x$, $PQ = y$, $OP = r$<br>
+      Dengan Pythagoras: $OP^2 = OQ^2 + PQ^2$
+    </div>
+  </div>
+
+  <div class="formula-box fade-in">
+    $$\boxed{x^2 + y^2 = r^2}$$
+    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.4rem;">Persamaan lingkaran berpusat O(0,0) dengan jari-jari $r$</div>
+  </div>
+
+  <!-- Pusat P(a,b) -->
+  <div class="prose fade-in">
+    <h3>② Pusat P (a, b)</h3>
+    <p>Jika pusat berada di titik P(a, b) dan sembarang titik A(x, y) berada pada lingkaran, maka $PA = r$. Dengan rumus jarak dua titik:</p>
+  </div>
+
+  <div class="steps fade-in">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">Jarak PA: $r = \sqrt{(x - a)^2 + (y - b)^2}$</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">Kuadratkan kedua ruas: $r^2 = (x - a)^2 + (y - b)^2$</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">Inilah persamaan lingkaran berpusat P(a, b).</div>
+    </div>
+  </div>
+
+  <div class="formula-box amber fade-in">
+    $$\boxed{(x - a)^2 + (y - b)^2 = r^2}$$
+  </div>
+
+  <!-- Bentuk Umum -->
+  <div class="prose fade-in">
+    <h3>③ Bentuk Umum Lingkaran</h3>
+    <p>Dengan mengekspansi persamaan di atas, kita mendapatkan bentuk umum persamaan lingkaran:</p>
+  </div>
+
+  <div class="formula-box fade-in">
+    $$x^2 + y^2 + Ax + By + C = 0$$
+  </div>
+
+  <div class="math-table-wrap fade-in">
+    <table class="math-table">
+      <thead>
+        <tr><th>Parameter</th><th>Nilai</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pusat P</td><td>$\left(-\dfrac{1}{2}A,\; -\dfrac{1}{2}B\right)$</td></tr>
+        <tr><td>Jari-jari $r$</td><td>$\sqrt{\left(-\dfrac{A}{2}\right)^2 + \left(-\dfrac{B}{2}\right)^2 - C}$</td></tr>
+        <tr><td>Syarat ada</td><td>$\left(\dfrac{A}{2}\right)^2 + \left(\dfrac{B}{2}\right)^2 - C > 0$</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Kalkulator Persamaan -->
+  <div class="calc-widget fade-in">
+    <div class="calc-title">🧮 Konversi Bentuk Umum ke Standar</div>
+    <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;">Masukkan koefisien $A$, $B$, $C$ dari $x^2 + y^2 + Ax + By + C = 0$</div>
+    <div class="calc-inputs" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="calc-field">
+        <label>Koefisien A</label>
+        <input type="number" id="perA" placeholder="A" step="any"/>
+      </div>
+      <div class="calc-field">
+        <label>Koefisien B</label>
+        <input type="number" id="perB" placeholder="B" step="any"/>
+      </div>
+      <div class="calc-field">
+        <label>Koefisien C</label>
+        <input type="number" id="perC" placeholder="C" step="any"/>
+      </div>
+    </div>
+    <button class="calc-btn" onclick="calcPersamaan()">Cari Pusat & Jari-jari ✓</button>
+    <div class="calc-result" id="perResult" style="display:none;">
+      <div class="result-item">
+        <div class="result-label">Pusat (a, b)</div>
+        <div class="result-value" id="per-pusat">—</div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Jari-jari r</div>
+        <div class="result-value" id="per-r">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soal Latihan LKPD 06 -->
+  <div class="soal-box fade-in">
+    <h4>📝 Soal Latihan — LKPD 06</h4>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;"><strong>A. Tentukan persamaan lingkaran yang berpusat di O(0,0) dan:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">a</div><div>Berjari-jari 3</div></li>
+      <li><div class="soal-num">b</div><div>Melalui titik P(5, 12)</div></li>
+      <li><div class="soal-num">c</div><div>Melalui titik X(2, 7)</div></li>
+      <li><div class="soal-num">d</div><div>Menyinggung garis $x = 6$</div></li>
+    </ul>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin:1rem 0;"><strong>B. Tentukan persamaan lingkaran jika diketahui:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1a</div><div>Pusat P(1,2) dan jari-jari $r = 8$</div></li>
+      <li><div class="soal-num">1b</div><div>Pusat P(3,2) dan melalui titik A(10,2)</div></li>
+      <li><div class="soal-num">1c</div><div>Pusat P(2,−9) dan menyinggung sumbu X</div></li>
+      <li><div class="soal-num">2</div><div>Tentukan jari-jari lingkaran yang berpusat di (3,−2) dan melalui titik (7,1)</div></li>
+    </ul>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin:1rem 0;"><strong>C. Tentukan pusat dan jari-jari dari:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1</div><div>$x^2 + y^2 + 4x - 2y + 1 = 0$</div></li>
+      <li><div class="soal-num">2</div><div>$x^2 + y^2 - 6x + 8y - 24 = 0$</div></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ POSISI TITIK DAN GARIS ═══════════════════════════ -->
+<section id="posisi">
+  <div class="lkpd-badge">LKPD <span>07</span></div>
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">📍 Analisis Posisi</div>
+    <h2 class="section-title">Posisi Titik & Garis <em>terhadap Lingkaran</em></h2>
+    <p class="section-desc">Bagaimana menentukan apakah suatu titik atau garis berada di dalam, pada, atau di luar lingkaran.</p>
+  </div>
+
+  <!-- Posisi Titik -->
+  <div class="prose fade-in">
+    <h3>Posisi Titik terhadap Lingkaran</h3>
+    <p>Substitusikan koordinat titik ke dalam persamaan lingkaran, kemudian bandingkan hasilnya.</p>
+  </div>
+
+  <div class="posisi-grid fade-in">
+    <div class="posisi-card">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="30" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <circle cx="40" cy="40" r="3" fill="var(--sage)" opacity="0.5"/>
+        <!-- point on circle -->
+        <circle cx="70" cy="40" r="4" fill="var(--sage)"/>
+      </svg>
+      <h4>Pada Lingkaran</h4>
+      <p>$x^2 + y^2 = r^2$ <br/>(bernilai <strong style="color:var(--sage)">= 0</strong> untuk bentuk umum)</p>
+    </div>
+    <div class="posisi-card">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="30" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <circle cx="40" cy="40" r="3" fill="var(--sage)" opacity="0.5"/>
+        <!-- point inside -->
+        <circle cx="52" cy="35" r="4" fill="var(--amber)"/>
+      </svg>
+      <h4>Di Dalam Lingkaran</h4>
+      <p>$x^2 + y^2 < r^2$ <br/>(bernilai <strong style="color:var(--amber)">< 0</strong> untuk bentuk umum)</p>
+    </div>
+    <div class="posisi-card">
+      <svg width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="30" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <circle cx="40" cy="40" r="3" fill="var(--sage)" opacity="0.5"/>
+        <!-- point outside -->
+        <circle cx="15" cy="15" r="4" fill="var(--red)"/>
+      </svg>
+      <h4>Di Luar Lingkaran</h4>
+      <p>$x^2 + y^2 > r^2$ <br/>(bernilai <strong style="color:var(--red)">< 0</strong> bentuk umum)</p>
+    </div>
+  </div>
+
+  <div class="math-table-wrap fade-in">
+    <table class="math-table">
+      <thead>
+        <tr><th>Persamaan</th><th>Pada</th><th>Di Dalam</th><th>Di Luar</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>$x^2 + y^2 = r^2$</td>
+          <td><span class="tag sage">= $r^2$</span></td>
+          <td><span class="tag sage">< $r^2$</span></td>
+          <td><span class="tag amber">> $r^2$</span></td>
+        </tr>
+        <tr>
+          <td>$(x-a)^2+(y-b)^2=r^2$</td>
+          <td><span class="tag sage">= $r^2$</span></td>
+          <td><span class="tag sage">< $r^2$</span></td>
+          <td><span class="tag amber">> $r^2$</span></td>
+        </tr>
+        <tr>
+          <td>$x^2+y^2+Ax+By+C=0$</td>
+          <td><span class="tag sage">= 0</span></td>
+          <td><span class="tag sage">< 0</span></td>
+          <td><span class="tag amber">> 0</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Posisi Garis -->
+  <div class="prose fade-in" style="margin-top:2.5rem;">
+    <h3>Posisi Garis terhadap Lingkaran</h3>
+    <p>Substitusikan persamaan garis ke dalam persamaan lingkaran, kemudian sederhanakan menjadi persamaan kuadrat $ax^2 + bx + c = 0$. Cek diskriminannya.</p>
+  </div>
+
+  <div class="gs-grid fade-in">
+    <div class="gs-card">
+      <svg width="120" height="100" viewBox="0 0 120 100">
+        <circle cx="60" cy="50" r="35" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <line x1="10" y1="20" x2="110" y2="70" stroke="var(--amber)" stroke-width="1.5"/>
+      </svg>
+      <h4>Memotong</h4>
+      <p>Diskriminan $D > 0$<br/>Garis berpotongan di 2 titik</p>
+    </div>
+    <div class="gs-card">
+      <svg width="120" height="100" viewBox="0 0 120 100">
+        <circle cx="60" cy="50" r="35" stroke="var(--sage)" stroke-width="1.5" fill="none"/>
+        <line x1="10" y1="15" x2="110" y2="15" stroke="var(--amber)" stroke-width="1.5"/>
+        <circle cx="60" cy="15" r="3.5" fill="var(--amber)"/>
+      </svg>
+      <h4>Menyinggung</h4>
+      <p>Diskriminan $D = 0$<br/>Garis menyentuh tepat 1 titik</p>
+    </div>
+  </div>
+
+  <div class="formula-box fade-in">
+    $$D = b^2 - 4ac$$
+    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:0.5rem;">
+      $D > 0$ → memotong &nbsp;|&nbsp; $D = 0$ → menyinggung &nbsp;|&nbsp; $D < 0$ → tidak memotong
+    </div>
+  </div>
+
+  <div class="steps fade-in">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body"><strong>Ubah persamaan garis</strong> menjadi $y = \ldots$</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body"><strong>Substitusikan</strong> ke persamaan lingkaran</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body"><strong>Sederhanakan</strong> menjadi $ax^2 + bx + c = 0$</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body"><strong>Hitung diskriminan</strong> $D = b^2 - 4ac$ dan tentukan posisinya</div>
+    </div>
+  </div>
+
+  <!-- Soal LKPD 07 -->
+  <div class="soal-box fade-in">
+    <h4>📝 Soal Latihan — LKPD 07</h4>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;"><strong>Posisi Titik:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1</div><div>Tentukan posisi titik A(2,7) pada lingkaran dengan pusat O(0,0) dan jari-jari 8</div></li>
+      <li><div class="soal-num">2</div><div>Tentukan posisi titik B(5,3) pada lingkaran yang berpusat di P(3,2) dan jari-jari 5</div></li>
+      <li><div class="soal-num">3</div><div>Tentukan posisi titik C(8,1) pada lingkaran $x^2 + y^2 + 4x - 8y - 5 = 0$</div></li>
+    </ul>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin:1rem 0;"><strong>Posisi Garis:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1</div><div>Tentukan posisi garis $y = 3x + 2$ pada lingkaran $x^2 + y^2 + 4x - y + 1 = 0$</div></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ GARIS SINGGUNG LINGKARAN ═══════════════════════════ -->
+<section id="garis-singgung-ling">
+  <div class="lkpd-badge">LKPD <span>08</span></div>
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">📏 Garis Singgung</div>
+    <h2 class="section-title">Persamaan Garis Singgung <em>Lingkaran</em></h2>
+    <p class="section-desc">Tiga pendekatan untuk menemukan persamaan garis singgung: melalui titik singgung, bergradien $m$, atau dari titik di luar lingkaran.</p>
+  </div>
+
+  <!-- A. Melalui titik singgung -->
+  <div class="prose fade-in">
+    <h3>A. Melalui Titik Singgung $(x_1, y_1)$</h3>
+    <p>Garis singgung di titik P$(x_1, y_1)$ yang berada pada lingkaran tegak lurus terhadap jari-jari OP.</p>
+  </div>
+
+  <div class="math-table-wrap fade-in">
+    <table class="math-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Persamaan Lingkaran</th>
+          <th>Persamaan Garis Singgung di $(x_1, y_1)$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag sage">1</span></td>
+          <td>$x^2 + y^2 = r^2$</td>
+          <td>$x_1 x + y_1 y = r^2$</td>
+        </tr>
+        <tr>
+          <td><span class="tag sage">2</span></td>
+          <td>$(x-a)^2 + (y-b)^2 = r^2$</td>
+          <td>$(x_1-a)(x-a) + (y_1-b)(y-b) = r^2$</td>
+        </tr>
+        <tr>
+          <td><span class="tag sage">3</span></td>
+          <td>$x^2+y^2+Ax+By+C=0$</td>
+          <td>$x_1 x + y_1 y + \tfrac{1}{2}A(x_1+x) + \tfrac{1}{2}B(y_1+y) + C = 0$</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout fade-in">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>Cara Cepat Mengingat:</strong> Pada persamaan lingkaran, ganti $x^2 \to x_1 x$, $y^2 \to y_1 y$, $x \to \tfrac{x_1+x}{2}$, $y \to \tfrac{y_1+y}{2}$. Voilà — itu rumus garis singgungnya!
+    </div>
+  </div>
+
+  <!-- B. Bergradien m -->
+  <div class="prose fade-in">
+    <h3>B. Bergradien $m$</h3>
+    <p>Jika kita tahu kemiringan garis singgungnya tetapi bukan titik singgungnya.</p>
+  </div>
+
+  <div class="math-table-wrap fade-in">
+    <table class="math-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Persamaan Lingkaran</th>
+          <th>Garis Singgung Bergradien $m$</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag amber">1</span></td>
+          <td>$x^2 + y^2 = r^2$</td>
+          <td>$y = mx \pm r\sqrt{m^2 + 1}$</td>
+        </tr>
+        <tr>
+          <td><span class="tag amber">2</span></td>
+          <td>$(x-a)^2 + (y-b)^2 = r^2$</td>
+          <td>$(y-b) = m(x-a) \pm r\sqrt{m^2+1}$</td>
+        </tr>
+        <tr>
+          <td><span class="tag amber">3</span></td>
+          <td>$x^2+y^2+Ax+By+C=0$</td>
+          <td>Ubah ke bentuk standar dulu, lalu gunakan rumus no.2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- C. Dari luar lingkaran -->
+  <div class="prose fade-in">
+    <h3>C. Dari Titik di Luar Lingkaran (Garis Polar)</h3>
+    <p>Jika titik P$(x_1, y_1)$ berada di <strong>luar</strong> lingkaran, kita gunakan persamaan garis polar — kemudian substitusikan kembali untuk menemukan titik singgungnya.</p>
+  </div>
+
+  <div class="steps fade-in">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">Tulis PGS: $x_1 x + y_1 y = r^2$ (atau bentuk yang sesuai)</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">Substitusikan titik luar ke PGS untuk mendapat persamaan dalam satu variabel</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">Substitusikan persamaan itu ke dalam persamaan lingkaran untuk mendapat titik singgung</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">Tulis PGS melalui masing-masing titik singgung yang ditemukan</div>
+    </div>
+  </div>
+
+  <!-- Soal LKPD 08 -->
+  <div class="soal-box fade-in">
+    <h4>📝 Soal Latihan — LKPD 08</h4>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:1rem;"><strong>A. Garis Singgung di Titik Singgung:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1</div><div>Tentukan persamaan garis singgung pada lingkaran $x^2 + y^2 = 25$ yang melalui titik (3, −4)</div></li>
+      <li><div class="soal-num">2</div><div>Tentukan persamaan garis singgung pada lingkaran $x^2 + y^2 = 10$ yang melalui titik dengan absis $x = 1$</div></li>
+      <li><div class="soal-num">3</div><div>Tentukan persamaan garis singgung pada lingkaran $(x-2)^2 + (y+1)^2 = 4$ di titik singgung (4, −1)</div></li>
+      <li><div class="soal-num">4</div><div>Tentukan persamaan garis singgung $x^2 + y^2 + 4x - 6y - 32 = 0$ di titik (4, 6)</div></li>
+    </ul>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin:1rem 0;"><strong>B. Garis Singgung Bergradien m:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1</div><div>Lingkaran $x^2 + y^2 = 9$ dengan gradien 2</div></li>
+      <li><div class="soal-num">2</div><div>Lingkaran $(x+2)^2 + (y-1)^2 = 4$ yang sejajar dengan garis $3x + 4y - 1 = 0$</div></li>
+    </ul>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin:1rem 0;"><strong>C. Dari Titik di Luar Lingkaran:</strong></p>
+    <ul class="soal-list">
+      <li><div class="soal-num">1</div><div>Tentukan persamaan garis singgung lingkaran $x^2 + y^2 = 4$ di titik (0, 4)</div></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+<section id="about">
+  <div class="section-header fade-in">
+    <div class="section-eyebrow">🌿 Tentang</div>
+    <h2 class="section-title">Profil <em>Penulis</em></h2>
+  </div>
+
+  <div class="about-card fade-in">
+    <div class="about-avatar"><img src="Foto About.jpeg" alt="Profile Picture" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"></div>
+    <div>
+      <div class="about-name">Nama Kamu</div>
+      <div class="about-role">Muhammad Rifqi Faeyza Aditama · Kelas 11</div>
+      <p class="about-bio">
+        Halo! Selamat datang di website pembelajaran lingkaran ini. Website ini dibuat dengan penuh semangat dan secangkir teh hangat 🍵 sebagai media belajar yang tidak bikin pusing.
+        <br><br>
+        Materi di sini mencakup konsep dasar lingkaran hingga persamaan garis singgung yang biasa muncul di ujian. Semoga bermanfaat dan membuatmu makin cinta matematika!
+      </p>
+      <div class="about-chips">
+        <span class="about-chip">📚 Math</span>
+        <span class="about-chip">🎵 Chill Guy</span>
+        <span class="about-chip">🌿 Study Enthusiast</span>
+        <span class="about-chip">✏️ 11th Grade</span>
+        <span class="about-chip">🏀 Baller</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout amber fade-in" style="margin-top:2rem;">
+    <div class="callout-icon">💛</div>
+    <div class="callout-body">
+      Website ini dibuat sebagai proyek pembelajaran. Jika ada pertanyaan, koreksi, atau saran — jangan ragu untuk menghubungi! Belajar itu lebih menyenangkan kalau dilakukan bersama. <strong>Semangat!</strong>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+    <p>○ <strong>Lingkaran</strong> — Matematika Kelas 11<br>
+    Dibuat dengan 💖 &nbsp;·&nbsp; Semoga belajarmu menyenangkan!<br>
+    <span style="font-size:0.72rem;opacity:0.5;">© 2026 · Materi Lingkaran by. Rifqi/Ayippp.</span></p>
+    <a href="https://www.instagram.com/riffqyi/" target="_blank" style="font-size: 1.5rem; text-decoration: none; color: var(--sage);">📱 Instagram</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════ JAVASCRIPT ═══════════════════════════ -->
+<script>
+// ── THEME TOGGLE ──────────────────────────────────────────────
+const html = document.documentElement;
+const toggle = document.getElementById('themeToggle');
+// default: dark
+let theme = localStorage.getItem('lkpdTheme') || 'dark';
+html.setAttribute('data-theme', theme);
+toggle.textContent = theme === 'dark' ? '🌙' : '☀️';
+
+toggle.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', theme);
+  toggle.textContent = theme === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('lkpdTheme', theme);
+});
+
+// ── HAMBURGER ─────────────────────────────────────────────────
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  mob.classList.toggle('open');
+});
+mob.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => { ham.classList.remove('open'); mob.classList.remove('open'); });
+});
+
+// ── ACTIVE NAV ────────────────────────────────────────────────
+const sections = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => obs.observe(s));
+
+// ── FADE IN ANIMATIONS ────────────────────────────────────────
+const fadeEls = document.querySelectorAll('.fade-in');
+const fadeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); fadeObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+fadeEls.forEach(el => fadeObs.observe(el));
+
+// ── CIRCLE CALCULATOR ─────────────────────────────────────────
+function calcCircle() {
+  const val = parseFloat(document.getElementById('circleInput').value);
+  const type = document.getElementById('circleType').value;
+  if (isNaN(val) || val < 0) return;
+  let r;
+  if (type === 'radius')   r = val;
+  if (type === 'diameter') r = val / 2;
+  if (type === 'keliling') r = val / (2 * Math.PI);
+  if (type === 'luas')     r = Math.sqrt(val / Math.PI);
+  const d = 2 * r;
+  const K = 2 * Math.PI * r;
+  const L = Math.PI * r * r;
+  document.getElementById('res-r').textContent = r.toFixed(4);
+  document.getElementById('res-d').textContent = d.toFixed(4);
+  document.getElementById('res-k').textContent = K.toFixed(4);
+  document.getElementById('res-l').textContent = L.toFixed(4);
+  document.getElementById('calcResult').style.display = 'grid';
+  // Update SVG
+  const maxR = 110;
+  const scale = Math.min(maxR / r, maxR);
+  const svgR = Math.min(r * 8, maxR);
+  document.getElementById('dynCircle').setAttribute('r', svgR);
+  document.getElementById('dynRadius').setAttribute('x2', 130 + svgR);
+  document.getElementById('dynLabel').setAttribute('x', 130 + svgR/2 - 5);
+  document.getElementById('dynLabel').textContent = 'r=' + r.toFixed(2);
+}
+
+// ── GSP CALCULATOR ────────────────────────────────────────────
+function calcGSP() {
+  const R = parseFloat(document.getElementById('gspR').value);
+  const r = parseFloat(document.getElementById('gspr').value);
+  const d = parseFloat(document.getElementById('gspD').value);
+  if ([R,r,d].some(isNaN)) return;
+  const luarSq = d*d - (R-r)*(R-r);
+  const dalamSq = d*d - (R+r)*(R+r);
+  document.getElementById('gsp-luar').textContent = luarSq >= 0 ? Math.sqrt(luarSq).toFixed(4) : 'Tidak ada';
+  document.getElementById('gsp-dalam').textContent = dalamSq >= 0 ? Math.sqrt(dalamSq).toFixed(4) : 'Tidak ada';
+  document.getElementById('gspResult').style.display = 'grid';
+}
+
+// ── PERSAMAAN CALCULATOR ──────────────────────────────────────
+function calcPersamaan() {
+  const A = parseFloat(document.getElementById('perA').value);
+  const B = parseFloat(document.getElementById('perB').value);
+  const C = parseFloat(document.getElementById('perC').value);
+  if ([A,B,C].some(isNaN)) return;
+  const a = -A/2, b = -B/2;
+  const rSq = a*a + b*b - C;
+  document.getElementById('per-pusat').textContent = `(${a}, ${b})`;
+  document.getElementById('per-r').textContent = rSq >= 0 ? Math.sqrt(rSq).toFixed(4) : 'Tidak valid (r² < 0)';
+  document.getElementById('perResult').style.display = 'grid';
+}
+
+// ── ENTER KEY SUPPORT ─────────────────────────────────────────
+document.getElementById('circleInput').addEventListener('keydown', e => { if(e.key==='Enter') calcCircle(); });
+document.getElementById('gspD').addEventListener('keydown', e => { if(e.key==='Enter') calcGSP(); });
+document.getElementById('perC').addEventListener('keydown', e => { if(e.key==='Enter') calcPersamaan(); });
+</script>
+</body>
+</html>
